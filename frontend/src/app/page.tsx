@@ -11,26 +11,26 @@ import { VoiceSoundDemo } from "@/components/voice-sound-demo";
 import { Button } from "@/components/ui/button";
 import { HeroWaveform } from "@/components/waveform";
 
-const gettingStarted = "https://github.com/Atanu2k4/Nativox#-quick-start-guide";
+const gettingStarted = "http://127.0.0.1:8080/";
 
 const features = [
   {
     eyebrow: "01 / TRANSLATION",
-    title: "A story that speaks your language.",
+    title: "Dialogue in your language.",
     description:
-      "Nativox translates dialogue into Hindi and Bengali, shaping each line for natural speech and the timing of the original scene.",
+      "Turn English dialogue into Hindi or Bengali while keeping each line in time with the scene.",
   },
   {
     eyebrow: "02 / VOICE & SOUND",
-    title: "The voice you know. The world around it, too.",
+    title: "Keep the voice. Keep the scene.",
     description:
-      "Voice transfer keeps the character of the original speaker while the soundtrack and background atmosphere stay part of the experience.",
+      "Voice transfer follows the original speaker while background music and ambient sound stay in the mix.",
   },
   {
     eyebrow: "03 / SYNCHRONIZATION",
-    title: "Every word belongs in the moment.",
+    title: "Speech that fits the frame.",
     description:
-      "The dubbed speech is aligned to the scene, with lip synchronization that helps the new dialogue feel at home on screen.",
+      "The new audio follows the original timing, with lip synchronization for the final video.",
   },
 ];
 
@@ -52,18 +52,18 @@ export default function Home() {
         >
           <div className="relative mx-auto flex w-full max-w-[740px] flex-col items-center px-5 text-center sm:px-8">
             <HeroStickers />
-            <h1 id="hero-title" className="max-w-[740px] text-balance font-display text-hero font-normal text-ink">
-              Tired of AI dubbing that <span className="text-accent">doesn&apos;t sound right?</span>
+            <h1 id="hero-title" className="hero-enter-title max-w-[740px] text-balance font-display text-hero font-normal text-ink">
+              Dub your video. <span className="text-accent">Keep its character.</span>
             </h1>
 
-            <p className="mt-5 max-w-[560px] text-balance font-sub text-lg font-semibold leading-relaxed text-navy/85 sm:mt-6 sm:text-xl">
-              Hear your favorite actors in your own language, in their own voice.
+            <p className="hero-enter-lead mt-5 max-w-[560px] text-balance font-sub text-lg font-semibold leading-relaxed text-navy/85 sm:mt-6 sm:text-xl">
+              Translate English dialogue into Hindi or Bengali, then bring the voice, sound, and lips back together.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+            <div className="hero-enter-action mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
               <Button asChild size="large" className="group">
                 <Link href={gettingStarted}>
-                  Get Started
+                  Open studio
                   <ArrowRight
                     aria-hidden="true"
                     className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
@@ -81,10 +81,10 @@ export default function Home() {
             <div className="max-w-2xl">
               <p className="font-sub text-sm font-semibold uppercase tracking-[0.17em] text-accent">What Nativox does</p>
               <h2 id="features-title" className="mt-4 font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.12] tracking-[-0.035em] text-ink">
-                Made for the voice behind the story.
+                The scene still sounds like itself.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
-                Translation, voice, and timing work together so a scene can feel familiar in a new language.
+                Translation, voice transfer, and lip sync work together on the same video.
               </p>
             </div>
 
@@ -124,7 +124,7 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <p className="font-sub text-sm font-semibold uppercase tracking-[0.17em] text-accent">The workflow</p>
               <h2 id="workflow-title" className="mt-4 font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.12] tracking-[-0.035em] text-ink">
-                From original scene to a familiar voice.
+                From source video to dubbed scene.
               </h2>
             </div>
 
