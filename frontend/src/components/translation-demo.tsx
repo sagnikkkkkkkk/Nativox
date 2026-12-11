@@ -28,20 +28,6 @@ const LANGUAGES: LanguageOption[] = [
     translation:
       "হ্যালো ! NatiVox-এ স্বাগতম। এটি একটি বহুভাষিক video dubbing system",
   },
-  {
-    id: "ta",
-    label: "Tamil",
-    nativeLabel: "தமிழ்",
-    translation:
-      "வணக்கம் ! NatiVox-க்கு வரவேற்கிறோம். இது ஒரு பன்மொழி video dubbing system",
-  },
-  {
-    id: "es",
-    label: "Spanish",
-    nativeLabel: "Español",
-    translation:
-      "¡Hola! Bienvenido a NatiVox. Es un sistema de doblaje de vídeos multilingüe.",
-  },
 ];
 
 type Phase = "typing-source" | "translating" | "typing-target" | "holding";

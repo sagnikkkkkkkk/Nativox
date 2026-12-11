@@ -70,3 +70,14 @@
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter-title { animation: hero-arrive .7s cubic-bezier(.22,1,.36,1) both; }
+  .hero-enter-lead { animation: hero-arrive .65s .12s cubic-bezier(.22,1,.36,1) both; }
+  .hero-enter-action { animation: hero-arrive .6s .22s cubic-bezier(.22,1,.36,1) both; }
+}
+
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
