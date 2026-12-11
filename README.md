@@ -33,7 +33,7 @@
 **Nativox** is an enterprise-grade AI-powered audiovisual dubbing and synchronization suite designed for high-fidelity cross-lingual video translation. It translates spoken English talking-head videos into natural, culturally fluent Indic speech (**Hindi `hi`** and **Bengali `bn`**) with strict 1:1 timeline duration constraints, background music and acoustic atmosphere preservation, vocal timbre transfer, and high-definition sub-nasal lip synchronization.
 
 The suite is engineered as four complementary, decoupled pillars:
-1. **`Dubbing_Babin/` (Streamlined Direct Dubbing Studio & Engine)**: Single-command, end-to-end automated dubbing pipeline containing strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Demucs Profiling -> Direct Translation -> 06 XTTS v2 Cloned Voice -> 07 Remux]`) with a modern dark-mode SaaS web UI.
+1. **`Dub_with_LipSync/` (Unified Dubbing & Lip-Sync Studio)**: Interactive studio that runs the dubbing workflow from `Dubbing/` and produces a lip-synced video from a single uploaded input.
 2. **`Dubbing/` (Microservices Orchestration Suite)**: Modular multi-port research pipeline (Stages 00–08) coordinating audio demuxing, faster-whisper transcription, keyword extraction, grammatical SOV reformation, neural TTS synthesis, and lossless remuxing.
 3. **`LipSync_Babin/` (Autonomous Free Dubbing & Neural Lip-Sync Pipeline)**: Zero-API autonomous pipeline featuring Meta HTDemucs vocal stem separation, syllable-budgeted translation, pitch & formant voice cloning (Praat PSOLA / OpenVoice V2), Wav2Lip lip-sync generation, and GFPGAN v1.4 facial micro-texture restoration.
 4. **`Lipsync/` (Computer-Vision Quantitative Evaluation Engine)**: Objective, non-intrusive evaluation suite extracting 468 3D MediaPipe facial mesh landmarks, computing Normalized Mouth Aspect Ratio (MAR) curves, and applying Dynamic Time Warping (DTW) to quantify audiovisual temporal synchrony against native ground truth.
@@ -106,29 +106,25 @@ Nativox/
 
 ---
 
-### Track 1: Streamlined Direct Dubbing Studio (`Dubbing_Babin`)
+### Track 1: Unified Dubbing & Lip-Sync Studio (`Dub_with_LipSync` + `Dubbing`)
 
-Runs strictly the essential production stages (`[01 Demux -> 02a Whisper -> 02b Profiling -> Translation -> 06 XTTS v2 -> 07 Remux]`) without intermediate keyword/précis research steps.
+The unified studio uses the modular dubbing workflow in `Dubbing/`, then applies lip-sync to the original video.
 
-#### Option A: Interactive SaaS Web Studio (FastAPI)
+#### Setup and Run (Windows PowerShell)
+
+From the repository root, create the Dubbing environment, install the studio dependencies into it, and launch the studio:
+
 ```powershell
-# Navigate to directory
-cd Dubbing_Babin
-
-# Launch the modern studio web interface:
-python server.py
-# (Or on a custom port: python server.py --port 8080)
+cd Dubbing\00_Auto_Pip
+python setup_env.py --create-venv
+.\venv\Scripts\Activate.ps1
+pip install -r ..\..\Dub_with_LipSync\requirements.txt
+python ..\..\Dub_with_LipSync\app.py
 ```
-- **Web Dashboard:** 👉 [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- **Features:** Dark-mode SaaS UI, drag-and-drop asset uploader, multi-language selector, live lifecycle stepper, streaming terminal telemetry, side-by-side synchronized video player, and one-click MP4 download.
 
-#### Option B: Single-Command Headless CLI
-```powershell
-cd Dubbing_Babin
-
-# Run single command dubbing on any input video
-python pipeline.py --video "path/to/video.mp4" --target-lang hi
-```
+- **Web Dashboard:** 👉 [http://127.0.0.1:8080](http://127.0.0.1:8080)
+- **Workflow:** Upload one video to run dubbing followed by lip-sync.
+- **Output:** Final videos are saved in `Dub_with_LipSync\outputs`.
 
 ---
 
@@ -142,6 +138,7 @@ cd Dubbing\00_Auto_Pip
 
 # Optional environment setup helper:
 python setup_env.py --create-venv
+.\venv\Scripts\Activate.ps1
 
 # Launch orchestrator with all microservice stages automatically triggered:
 python main.py --auto-start
@@ -151,6 +148,73 @@ python main.py --auto-start
 - **Web Dashboard:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - **API Documentation:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Feature:** Automatically spawns, health-checks, and pipes data through microservices stages 01 through 07.
+
+---
+
+### Frontend Landing Page (`frontend/`)
+
+The root `frontend/` directory contains the Nativox landing page. It is a standalone Next.js app, separate from the Python dubbing dashboards, and does not need a backend server to run.
+
+#### Features
+
+- Responsive landing page with a hero section and a **Get Started** link to this repository's Quick Start guide.
+- Sticky navigation with About, Features, Team, and GitHub links; the mobile menu can also be closed with Escape.
+- Three interactive feature demonstrations:
+  - **Translation:** animated source and translated text, with Hindi, Bengali, Tamil, and Spanish demo selections.
+  - **Voice & sound:** selectable Hindi, Bengali, and original-audio modes, with animated voice and soundtrack waveforms.
+  - **Lip-sync:** Hindi and Bengali dialogue examples shown against an animated speech and lip timeline.
+- Four-step workflow overview: add a video, understand speech, translate and voice, then synchronize the scene.
+- Footer links to the repository, project information, team, and Quick Start guide.
+- Responsive layouts, keyboard-focus styling, and reduced-motion support.
+
+#### Frontend Structure
+
+```text
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                 # Landing page sections and workflow
+│   │   ├── layout.tsx               # Root layout, metadata, and fonts
+│   │   └── globals.css              # Global styles and motion effects
+│   ├── components/
+│   │   ├── ui/button.tsx            # Reusable accessible button
+│   │   ├── site-header.tsx          # Responsive navigation
+│   │   ├── site-footer.tsx          # Footer and project links
+│   │   ├── translation-demo.tsx     # Interactive translation illustration
+│   │   ├── voice-sound-demo.tsx     # Voice and soundtrack illustration
+│   │   ├── sync-demo.tsx            # Lip-sync timeline illustration
+│   │   ├── stickers.tsx             # Decorative feature illustrations
+│   │   └── waveform.tsx             # Hero waveform
+│   ├── lib/utils.ts                 # Tailwind class-name helper
+│   └── fonts/                       # Local font asset and license
+├── public/                           # Waveform SVG assets
+├── package.json                     # Scripts and dependencies
+├── next.config.ts                   # Next.js configuration
+├── tailwind.config.ts               # Theme colors and font configuration
+└── tsconfig.json                    # TypeScript configuration
+```
+
+The app uses Next.js 15, React 19, TypeScript, and Tailwind CSS, with Lucide icons and Radix UI's Slot for the shared button component. Its page fonts are loaded by the root layout.
+
+#### Setup and Run
+
+From the repository root:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Available checks and production commands:
+
+```powershell
+npm run typecheck
+npm run build
+npm run start
+```
+
+Run `npm run start` after a successful production build.
 
 ---
 
@@ -266,7 +330,7 @@ Every pipeline in this repository has been comprehensively tested and verified e
 
 | Subsystem / Pipeline | Verification Type | Status | Confirmation Details |
 | :--- | :--- | :---: | :--- |
-| **`Dubbing_Babin` (Studio)** | End-to-End Pipeline & Web Server | **PASSING** | Full run on `test2.mp4` completed in 174s; exact 8.30s video duration preserved, cloned voice, background sound intact. |
+| **`Dub_with_LipSync` (Studio)** | Unified Studio & Pipeline Integration | **IMPLEMENTED** | Web studio on port `8080` chains the Dubbing workflow with lip-sync processing. |
 | **`Dubbing/00_Auto_Pip`** | Live Server & Health API | **PASSING** | Port `8000` active; FastAPI health checks, status APIs, and orchestrator validated. |
 | **`Dubbing/01_MP4_to_MP3`** | Service Launch & Import | **PASSING** | Validated cleanly; FFmpeg demuxer and pitch detection functional. |
 | **`Dubbing/02_MP3_to_Text`** | Service Launch & Import | **PASSING** | Validated cleanly; Faster-Whisper and VAD models load without error. |
